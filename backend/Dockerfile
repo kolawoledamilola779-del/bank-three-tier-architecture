@@ -1,20 +1,32 @@
-# Use the khipu/openjdk17-alpine base image
-FROM khipu/openjdk17-alpine
 
-# Set the working directory inside the container.
+# Stage 1: Build the Spring Boot application
+FROM maven:3.9.3-eclipse-temurin-17 AS build
+
 WORKDIR /app
 
-# Copy the pom.xml and any other necessary files for building the application
-COPY pom.xml /app/pom.xml
+# Copy Maven configuration first
+COPY pom.xml .
 
-# Copy the source code into the container
-COPY src /app/src
+# Download dependencies
+RUN mvn dependency:go-offline
 
-# Install Maven (if not already included in the base image)
-RUN apk add --no-cache maven
+# Copy application source
+COPY src ./src
 
-# Package the application using Maven
+# Build the application
 RUN mvn clean package -DskipTests
 
-# Run the application
-CMD ["java", "-jar", "target/online-banking-system-0.0.1-SNAPSHOT.jar"]
+
+# Stage 2: Run the application
+FROM eclipse-temurin:17-jre-alpine
+
+WORKDIR /app
+
+# Copy the packaged JAR from the build stage
+COPY --from=build /app/target/online-banking-system-0.0.1-SNAPSHOT.jar app.jar
+
+# Application port
+EXPOSE 8080
+
+# Start the application
+ENTRYPOINT ["java", "-jar", "app.jar"]

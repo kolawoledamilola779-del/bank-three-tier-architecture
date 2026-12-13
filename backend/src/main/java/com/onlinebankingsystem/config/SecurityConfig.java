@@ -40,8 +40,16 @@ public class SecurityConfig {
 		http.csrf(csrf -> csrf.disable())
 		        .cors(cors -> cors.disable())
 		    
-				.authorizeHttpRequests(
-						auth -> auth.requestMatchers("/api/user/login", "/api/user/admin/register").permitAll()
+		.authorizeHttpRequests(auth -> auth
+    .requestMatchers("/api/user/admin/register").denyAll()
+    .requestMatchers(
+        "/api/user/login",
+        "/v3/api-docs/**",
+        "/swagger-ui/**",
+        "/swagger-ui.html"
+    ).permitAll()
+
+    // Keep all your existing ADMIN, BANK and CUSTOMER rules below
 						
 						// this APIs are only accessible by ADMIN
 						.requestMatchers("/api/bank/register","/api/bank/fetch/all", "/api/bank/fetch/user",
