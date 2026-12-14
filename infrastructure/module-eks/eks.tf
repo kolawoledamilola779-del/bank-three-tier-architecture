@@ -13,7 +13,7 @@ resource "aws_eks_cluster" "eks" {
     subnet_ids              = concat(var.public_subnet_ids, var.private_subnet_ids)
     endpoint_public_access  = true
     endpoint_private_access = true
-    public_access_cidrs     = ["129.205.121.115/32"]
+    public_access_cidrs     = ["102.89.83.149/32"]
   }
 
   depends_on = [
