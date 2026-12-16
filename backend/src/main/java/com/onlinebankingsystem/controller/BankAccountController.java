@@ -20,7 +20,7 @@ import io.swagger.v3.oas.annotations.Operation;
 
 @RestController
 @RequestMapping("api/bank/account")
-@CrossOrigin(origins = "https://bank.pod15engineers.online")
+@CrossOrigin(origins = "https://bank.damilolakolawole.online")
 public class BankAccountController {
 
 	@Autowired
