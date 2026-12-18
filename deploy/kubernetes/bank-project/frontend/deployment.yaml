@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: bank-frontend
+  namespace: bank-project
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: bank-frontend
+
+  template:
+    metadata:
+      labels:
+        app: bank-frontend
+
+    spec:
+      containers:
+        - name: bank-frontend
+          image: 092763967366.dkr.ecr.us-east-1.amazonaws.com/bank-frontend:4ca105b256289f1ce1d3dde3bedb0bd4f68208e7
+          ports:
+            - containerPort: 80
+              name: http

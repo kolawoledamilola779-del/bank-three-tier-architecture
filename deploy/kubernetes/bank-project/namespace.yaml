@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bank-project
+  labels:
+    app: bank-project
+    environment: staging
