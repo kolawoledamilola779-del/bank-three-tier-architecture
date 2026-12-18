@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: bank-project
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/kolawoledamilola779-del/bank-three-tier-architecture.git
+    targetRevision: main
+    path: deploy/kubernetes/bank-project
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: bank-project
