@@ -19,6 +19,9 @@ resource "helm_release" "nginx_ingress" {
   namespace        = "ingress-nginx"
   create_namespace = true
 
+  timeout = 900
+  wait    = true
+
   values     = [file("${path.module}/nginx-ingress-values.yaml")]
   depends_on = [aws_eks_node_group.eks_node_group]
 }

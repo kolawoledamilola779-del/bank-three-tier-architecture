@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: bank-backend
-          image: 092763967366.dkr.ecr.us-east-1.amazonaws.com/bank-backendapi:5aa77aaca7f130900fee32138a51df680c41a1dd
+          image: 092763967366.dkr.ecr.us-east-1.amazonaws.com/bank-backendapi:84646a8535c042992359037cfe519efdbd4fc078
           ports:
             - containerPort: 8080
               name: http

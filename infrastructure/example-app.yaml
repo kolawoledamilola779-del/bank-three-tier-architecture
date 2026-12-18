@@ -45,10 +45,10 @@ spec:
   ingressClassName: external-nginx
   tls:
   - hosts:
-    - app.cloudwitches.online
-    secretName: app-cloudwitches-online
+    - damilolakolawole.online
+    secretName: damilolakolawole.online
   rules:
-  - host: app.cloudwitches.online
+  - host: damilolakolawole.online
     http:
       paths:
       - path: /
