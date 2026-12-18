@@ -41,7 +41,7 @@ public class SecurityConfig {
 		        .cors(cors -> cors.disable())
 		    
 		.authorizeHttpRequests(auth -> auth
-    .requestMatchers("/api/user/admin/register").permitAll()
+    .requestMatchers("/api/user/admin/register").denyAll()
     .requestMatchers(
         "/api/user/login",
         "/v3/api-docs/**",
